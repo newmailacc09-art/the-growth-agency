@@ -20,7 +20,7 @@
     --violet-light:#A78BFA;
     --accent-grad:linear-gradient(135deg,#7C3AED,#8B5CF6);
   }
-  html { scroll-behavior:smooth; }
+  html { scroll-behavior:smooth; overflow-x:hidden; }
   body {
     background:var(--bg);
     color:var(--text);
@@ -31,10 +31,10 @@
   }
   a { color:inherit; text-decoration:none; }
   img { max-width:100%; display:block; }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  .wrap { width:100%; max-width:1120px; margin:0 auto; padding:0 20px; }
   section { padding:96px 0; position:relative; }
   .glow {
-    position:absolute; pointer-events:none; z-index:0;
+    position:absolute; pointer-events:none; z-index:0; max-width:100vw;
     background:radial-gradient(ellipse 60% 50% at 50% 40%, rgba(124,58,237,.16), transparent 70%);
   }
   .eyebrow {
@@ -161,7 +161,7 @@
   @media (max-width:760px){ .stats{ grid-template-columns:repeat(2,1fr); } }
 
   /* reveal on scroll */
-  .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal { opacity:0; transform:translateY(48px) scale(.97); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.3,1); }
   .reveal.visible { opacity:1; transform:none; }
 
   /* process sticky cards */
@@ -241,7 +241,7 @@
     background:var(--card2); border:1px solid var(--border); border-radius:28px;
     padding:64px 32px; text-align:center; position:relative; overflow:hidden;
   }
-  .cta-box .glow { width:700px; height:420px; top:-140px; left:50%; transform:translateX(-50%); }
+  .cta-box .glow { width:min(700px,100vw); height:420px; top:-140px; left:50%; transform:translateX(-50%); }
   .cta-box h2 { position:relative; z-index:1; }
   .cta-box p { position:relative; z-index:1; }
   .cta-box .hero-ctas { position:relative; z-index:1; margin:32px 0 0; }
@@ -251,6 +251,20 @@
   .foot a:hover { color:var(--text); }
   .foot .fcol { display:flex; flex-direction:column; gap:8px; }
   .foot .fcol b { color:var(--text); }
+
+  /* category card photo */
+  .cat-img { width:100%; height:150px; object-fit:cover; border-radius:14px; margin-bottom:16px; }
+
+  /* mobile fit — full width on every screen, no side gaps */
+  @media (max-width:640px){
+    section { padding:64px 0; }
+    .wrap { padding:0 16px; }
+    .grid3, .grid4 { grid-template-columns:1fr; width:100%; }
+    .feat, .cat { width:100%; }
+    .step-card { padding:32px 24px; }
+    .cta-box { padding:48px 20px; }
+    .cat-img { height:170px; }
+  }
 </style>
 </head>
 <body>
@@ -314,7 +328,7 @@
 
 <!-- SERVICES — website design only -->
 <section id="services" style="padding-top:40px">
-  <div class="glow" style="width:800px;height:500px;top:0;left:50%;transform:translateX(-50%)"></div>
+  <div class="glow" style="width:min(800px,100vw);height:500px;top:0;left:50%;transform:translateX(-50%)"></div>
   <div class="wrap" style="position:relative;z-index:1">
     <div class="center reveal">
       <span class="eyebrow">What I Do</span>
@@ -389,7 +403,7 @@
 
 <!-- WORK / PORTFOLIO CATEGORIES -->
 <section id="work" style="padding-top:40px">
-  <div class="glow" style="width:800px;height:500px;top:0;left:50%;transform:translateX(-50%)"></div>
+  <div class="glow" style="width:min(800px,100vw);height:500px;top:0;left:50%;transform:translateX(-50%)"></div>
   <div class="wrap" style="position:relative;z-index:1">
     <div class="center reveal">
       <span class="eyebrow">Work</span>
@@ -397,14 +411,14 @@
       <p class="lead">Each business gets a homepage designed for its own field. New previews are added here as they are built — yours could be next.</p>
     </div>
     <div class="grid4">
-      <div class="cat reveal"><div><div class="ico">🩺</div><h3>Doctor &amp; Clinic</h3><p>Appointments, services, and trust — built for clinics and doctors.</p></div><div class="soon">Preview coming soon</div></div>
-      <div class="cat reveal"><div><div class="ico">🏠</div><h3>Real Estate</h3><p>Property listings and enquiry forms for agents and dealers.</p></div><div class="soon">Preview coming soon</div></div>
-      <div class="cat reveal"><div><div class="ico">👟</div><h3>Shoes &amp; Fashion</h3><p>Product pages that sell the look, not just the shoe.</p></div><div class="soon">Preview coming soon</div></div>
-      <div class="cat reveal"><div><div class="ico">⌚</div><h3>Watches</h3><p>Premium product showcases for watch sellers and brands.</p></div><div class="soon">Preview coming soon</div></div>
-      <div class="cat reveal"><div><div class="ico">🍽️</div><h3>Restaurant</h3><p>Menus, bookings, and location — everything a hungry visitor needs.</p></div><div class="soon">Preview coming soon</div></div>
-      <div class="cat reveal"><div><div class="ico">💇</div><h3>Salon &amp; Beauty</h3><p>Services, prices, and booking for salons and beauty studios.</p></div><div class="soon">Preview coming soon</div></div>
-      <div class="cat reveal"><div><div class="ico">🏘️</div><h3>Property Dealers</h3><p>Listings, site visits, and direct WhatsApp enquiries.</p></div><div class="soon">Preview coming soon</div></div>
-      <div class="cat reveal"><div><div class="ico">🏪</div><h3>Shops &amp; Stores</h3><p>Your shop, open online — products, hours, and directions.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><img class="cat-img" src="img/cat-doctor.jpg" alt="Doctor and clinic website"><h3>Doctor &amp; Clinic</h3><p>Appointments, services, and trust — built for clinics and doctors.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><img class="cat-img" src="img/cat-realestate.jpg" alt="Real estate website"><h3>Real Estate</h3><p>Property listings and enquiry forms for agents and dealers.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><img class="cat-img" src="img/cat-shoes.jpg" alt="Shoes and fashion website"><h3>Shoes &amp; Fashion</h3><p>Product pages that sell the look, not just the shoe.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><img class="cat-img" src="img/cat-watches2.jpg" alt="Watches website"><h3>Watches</h3><p>Premium product showcases for watch sellers and brands.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><img class="cat-img" src="img/cat-restaurant.jpg" alt="Restaurant website"><h3>Restaurant</h3><p>Menus, bookings, and location — everything a hungry visitor needs.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><img class="cat-img" src="img/cat-salon.jpg" alt="Salon and beauty website"><h3>Salon &amp; Beauty</h3><p>Services, prices, and booking for salons and beauty studios.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><img class="cat-img" src="img/cat-property.jpg" alt="Property dealers website"><h3>Property Dealers</h3><p>Listings, site visits, and direct WhatsApp enquiries.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><img class="cat-img" src="img/cat-shop.jpg" alt="Shops and stores website"><h3>Shops &amp; Stores</h3><p>Your shop, open online — products, hours, and directions.</p></div><div class="soon">Preview coming soon</div></div>
     </div>
   </div>
 </section>
@@ -533,7 +547,7 @@
       if (en.isIntersecting) { en.target.classList.add('visible'); revealObs.unobserve(en.target); }
     });
   }, {threshold:0.12});
-  document.querySelectorAll('.reveal').forEach(function(el){ revealObs.observe(el); });
+  document.querySelectorAll('.reveal').forEach(function(el, i){ el.style.transitionDelay = ((i % 3) * 0.12) + 's'; revealObs.observe(el); });
 
   // count-up stats
   function animateCount(el){
