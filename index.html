@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Growth — Website Design | Shahzaib Ahmad</title>
+<meta name="description" content="Shahzaib Ahmad builds fast, modern websites for small businesses that turn visitors into customers. Free homepage preview. Book a free 30-minute meeting.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --bg:#08090E;
+    --bg2:#100C18;
+    --card:#17141F;
+    --card2:#1E1A2E;
+    --border:rgba(255,255,255,.08);
+    --text:#F4F5FA;
+    --muted:#9AA0B0;
+    --violet:#7C3AED;
+    --violet2:#8B5CF6;
+    --violet-light:#A78BFA;
+    --accent-grad:linear-gradient(135deg,#7C3AED,#8B5CF6);
+  }
+  html { scroll-behavior:smooth; }
+  body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a { color:inherit; text-decoration:none; }
+  img { max-width:100%; display:block; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  section { padding:96px 0; position:relative; }
+  .glow {
+    position:absolute; pointer-events:none; z-index:0;
+    background:radial-gradient(ellipse 60% 50% at 50% 40%, rgba(124,58,237,.16), transparent 70%);
+  }
+  .eyebrow {
+    display:inline-block; font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--violet-light); font-weight:700; margin-bottom:14px;
+  }
+  h2 {
+    font-size:clamp(30px,4.5vw,46px); font-weight:800; line-height:1.12;
+    letter-spacing:-.02em; margin-bottom:16px;
+  }
+  .lead { color:var(--muted); font-size:18px; max-width:640px; }
+  .center { text-align:center; }
+  .center .lead { margin:0 auto; }
+  .violet-txt { background:var(--accent-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  /* scroll progress */
+  #progress { position:fixed; top:0; left:0; height:3px; width:0%;
+    background:var(--accent-grad); z-index:1000; }
+
+  /* header */
+  header {
+    position:sticky; top:0; z-index:900;
+    background:rgba(8,9,14,.82); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .logo { font-weight:900; font-size:19px; letter-spacing:.06em; }
+  .logo span { color:var(--violet-light); }
+  .nav-links { display:flex; gap:28px; font-size:15px; color:var(--muted); }
+  .nav-links a:hover { color:var(--text); }
+  .btn {
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--accent-grad); color:#fff; font-weight:700; font-size:15px;
+    padding:12px 26px; border-radius:999px; border:0; cursor:pointer;
+    transition:filter .2s, transform .2s;
+  }
+  .btn:hover { filter:brightness(1.18); transform:translateY(-1px); }
+  .btn.ghost {
+    background:transparent; border:1px solid var(--border); color:var(--text);
+  }
+  .btn.ghost:hover { border-color:rgba(255,255,255,.35); filter:none; }
+  .btn.small { padding:9px 20px; font-size:14px; }
+  @media (max-width:760px){ .nav-links{ display:none; } }
+
+  /* hero */
+  .hero { padding:110px 0 80px; text-align:center; overflow:hidden; }
+  .hero .glow { width:900px; height:600px; top:-80px; left:50%; transform:translateX(-50%); }
+  .hero-inner { position:relative; z-index:1; }
+  .badge {
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--border); background:rgba(255,255,255,.04);
+    padding:8px 18px; border-radius:999px; font-size:14px; color:var(--muted);
+    margin-bottom:28px;
+  }
+  .badge .dot { width:8px; height:8px; border-radius:50%; background:#22C55E; box-shadow:0 0 0 4px rgba(34,197,94,.2); }
+  .live-strip { font-size:14px; color:var(--muted); margin-bottom:26px; }
+  .live-strip b { color:var(--text); font-weight:600; }
+  .live-strip .sep { margin:0 10px; opacity:.5; }
+  h1 {
+    font-size:clamp(40px,7vw,72px); font-weight:800; line-height:1.05;
+    letter-spacing:-.03em; max-width:860px; margin:0 auto 22px;
+  }
+  h1 .w {
+    display:inline-block; opacity:0; filter:blur(8px); transform:translateY(14px);
+    animation:wordIn .8s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  @keyframes wordIn { to { opacity:1; filter:blur(0); transform:translateY(0); } }
+  .hero p.lead { margin:0 auto 34px; }
+  .hero-ctas { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:64px; }
+
+  /* portrait */
+  .portrait-wrap { position:relative; width:min(360px,86vw); margin:0 auto; }
+  .portrait {
+    width:100%; aspect-ratio:310/420; object-fit:cover; object-position:top center;
+    border-radius:200px 200px 24px 24px;
+    border:2px solid rgba(139,92,246,.55);
+    box-shadow:0 0 0 6px rgba(124,58,237,.10), 0 30px 80px rgba(0,0,0,.6);
+  }
+  .portrait-badge {
+    position:absolute; left:50%; bottom:-18px; transform:translateX(-50%);
+    background:var(--card2); border:1px solid var(--border);
+    padding:10px 20px; border-radius:999px; font-size:14px; font-weight:600; white-space:nowrap;
+    box-shadow:0 12px 30px rgba(0,0,0,.5);
+  }
+  .portrait-badge span { color:var(--muted); font-weight:400; }
+  .float-pill {
+    position:absolute; background:rgba(23,20,31,.92); border:1px solid var(--border);
+    padding:9px 16px; border-radius:999px; font-size:13px; font-weight:600;
+    box-shadow:0 10px 26px rgba(0,0,0,.5); white-space:nowrap;
+    animation:floaty 5s ease-in-out infinite;
+  }
+  .float-pill.left { left:-58px; top:90px; }
+  .float-pill.right { right:-64px; top:190px; animation-delay:2.2s; }
+  .float-pill i { font-style:normal; margin-right:6px; }
+  @keyframes floaty { 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-10px);} }
+  @media (max-width:760px){
+    .float-pill.left{ left:-8px; top:60px; }
+    .float-pill.right{ right:-8px; top:170px; }
+  }
+
+  /* marquee */
+  .marquee-sec { padding:0 0 8px; }
+  .marquee {
+    overflow:hidden; position:relative;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    padding:20px 0;
+  }
+  .marquee-track { display:flex; gap:56px; width:max-content; animation:scroll 40s linear infinite; }
+  .marquee-track span { font-size:19px; font-weight:700; color:var(--muted); letter-spacing:.04em; white-space:nowrap; }
+  .marquee-track span b { color:var(--violet-light); margin-right:56px; }
+  @keyframes scroll { to { transform:translateX(-50%); } }
+
+  /* stats */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; padding:56px 0 8px; }
+  .stat {
+    background:var(--card); border:1px solid var(--border); border-radius:20px;
+    padding:30px 22px; text-align:center;
+  }
+  .stat .num { font-size:clamp(30px,4vw,44px); font-weight:800; letter-spacing:-.02em; }
+  .stat .num em { font-style:normal; color:var(--violet-light); }
+  .stat .lbl { color:var(--muted); font-size:14px; margin-top:4px; }
+  @media (max-width:760px){ .stats{ grid-template-columns:repeat(2,1fr); } }
+
+  /* reveal on scroll */
+  .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+
+  /* process sticky cards */
+  .stack { position:relative; }
+  .step-card {
+    position:sticky; top:96px;
+    background:var(--card2); border:1px solid var(--border); border-radius:24px;
+    padding:44px 40px; margin-bottom:28px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .step-card:nth-child(2){ top:112px; }
+  .step-card:nth-child(3){ top:128px; }
+  .step-card:nth-child(4){ top:144px; }
+  .step-num {
+    font-size:15px; font-weight:800; letter-spacing:.12em; color:var(--violet-light);
+    text-transform:uppercase; margin-bottom:10px;
+  }
+  .step-card h3 { font-size:clamp(24px,3.4vw,32px); font-weight:800; letter-spacing:-.02em; margin-bottom:10px; }
+  .step-card p { color:var(--muted); font-size:17px; max-width:620px; }
+  .step-card .tag {
+    display:inline-block; margin-top:18px; font-size:13px; font-weight:700;
+    color:var(--violet-light); border:1px solid rgba(139,92,246,.35);
+    background:rgba(124,58,237,.10); padding:7px 14px; border-radius:999px;
+  }
+
+  /* what you get */
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:44px; }
+  @media (max-width:860px){ .grid3{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .grid3{ grid-template-columns:1fr; } }
+  .feat {
+    background:var(--card); border:1px solid var(--border); border-radius:20px;
+    padding:30px 26px; transition:transform .25s, border-color .25s;
+  }
+  .feat:hover { transform:translateY(-4px); border-color:rgba(139,92,246,.55); }
+  .feat .ico { font-size:26px; margin-bottom:14px; }
+  .feat h3 { font-size:19px; font-weight:700; margin-bottom:8px; }
+  .feat p { color:var(--muted); font-size:15px; }
+
+  /* portfolio categories */
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:44px; }
+  @media (max-width:860px){ .grid4{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:480px){ .grid4{ grid-template-columns:1fr; } }
+  .cat {
+    background:var(--card); border:1px solid var(--border); border-radius:20px;
+    padding:28px 24px; min-height:170px; display:flex; flex-direction:column; justify-content:space-between;
+    transition:transform .25s, border-color .25s;
+  }
+  .cat:hover { transform:translateY(-4px); border-color:rgba(139,92,246,.55); }
+  .cat .ico { font-size:28px; }
+  .cat h3 { font-size:18px; font-weight:700; margin-top:12px; }
+  .cat p { color:var(--muted); font-size:13.5px; margin-top:4px; }
+  .cat .soon {
+    margin-top:16px; font-size:12.5px; font-weight:700; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--violet-light);
+  }
+
+  /* faq */
+  .faq-list { max-width:780px; margin:40px auto 0; }
+  .faq-item {
+    background:var(--card); border:1px solid var(--border); border-radius:18px;
+    margin-bottom:12px; overflow:hidden;
+  }
+  .faq-q {
+    width:100%; background:none; border:0; color:var(--text);
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:22px 24px; font-size:17px; font-weight:700; text-align:left; cursor:pointer;
+    font-family:inherit;
+  }
+  .faq-q .plus { font-size:24px; font-weight:400; color:var(--violet-light); transition:transform .3s; flex-shrink:0; }
+  .faq-item.open .faq-q .plus { transform:rotate(45deg); }
+  .faq-a { max-height:0; overflow:hidden; transition:max-height .4s ease, opacity .3s ease; opacity:0; }
+  .faq-item.open .faq-a { opacity:1; }
+  .faq-a p { padding:0 24px 22px; color:var(--muted); font-size:16px; }
+
+  /* final cta */
+  .cta-box {
+    background:var(--card2); border:1px solid var(--border); border-radius:28px;
+    padding:64px 32px; text-align:center; position:relative; overflow:hidden;
+  }
+  .cta-box .glow { width:700px; height:420px; top:-140px; left:50%; transform:translateX(-50%); }
+  .cta-box h2 { position:relative; z-index:1; }
+  .cta-box p { position:relative; z-index:1; }
+  .cta-box .hero-ctas { position:relative; z-index:1; margin:32px 0 0; }
+
+  footer { border-top:1px solid var(--border); padding:44px 0 56px; color:var(--muted); font-size:14px; }
+  .foot { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  .foot a:hover { color:var(--text); }
+  .foot .fcol { display:flex; flex-direction:column; gap:8px; }
+  .foot .fcol b { color:var(--text); }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">THE <span>GROWTH</span></a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn small" href="https://wa.me/923271126092?text=Hi%20Shahzaib%2C%20I%20want%20a%20free%2030-minute%20meeting%20about%20my%20website.">Book Free Call</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="glow"></div>
+  <div class="wrap hero-inner">
+    <div class="badge"><span class="dot"></span> The Growth — Website Design</div>
+    <div class="live-strip">Available for new projects <span class="sep">·</span> Replies within 24 hours <span class="sep">·</span> <b id="pkt-clock">--:-- PKT</b></div>
+    <h1 id="hero-h1">A website that turns visitors into customers.</h1>
+    <p class="lead">I design and build fast, modern websites for small businesses — so the people already searching for what you sell actually find you, trust you, and contact you.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="https://wa.me/923271126092?text=Hi%20Shahzaib%2C%20I%20want%20a%20free%20homepage%20preview%20for%20my%20business.">Get a Free Preview &rarr;</a>
+      <a class="btn ghost" href="#work">See My Work</a>
+    </div>
+    <div class="portrait-wrap">
+      <img class="portrait" src="hero.png" alt="Shahzaib Ahmad — Founder, The Growth">
+      <div class="float-pill left"><i>⚡</i>Fast &amp; mobile-friendly</div>
+      <div class="float-pill right"><i>🎁</i>Free homepage preview</div>
+      <div class="portrait-badge">Shahzaib Ahmad <span>— Founder, The Growth</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS MARQUEE -->
+<section class="marquee-sec">
+  <div class="marquee">
+    <div class="marquee-track" id="marquee-track">
+      <span>WordPress <b>✦</b></span><span>Shopify <b>✦</b></span><span>Wix <b>✦</b></span><span>Figma <b>✦</b></span><span>HTML5 <b>✦</b></span><span>CSS3 <b>✦</b></span><span>JavaScript <b>✦</b></span><span>WooCommerce <b>✦</b></span><span>Elementor <b>✦</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="num">2023</div><div class="lbl">Freelancing since</div></div>
+      <div class="stat reveal"><div class="num"><span class="count" data-target="100">0</span><em>%</em></div><div class="lbl">Remote work</div></div>
+      <div class="stat reveal"><div class="num"><span class="count" data-target="30">0</span><em>-min</em></div><div class="lbl">Free meeting</div></div>
+      <div class="stat reveal"><div class="num"><span class="count" data-target="24">0</span><em>h</em></div><div class="lbl">Reply time</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES — website design only -->
+<section id="services" style="padding-top:40px">
+  <div class="glow" style="width:800px;height:500px;top:0;left:50%;transform:translateX(-50%)"></div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="center reveal">
+      <span class="eyebrow">What I Do</span>
+      <h2>One thing, done <span class="violet-txt">properly.</span></h2>
+      <p class="lead">Websites — nothing else. Every hour goes into designing and building websites that load fast, look professional on every screen, and bring you customers.</p>
+    </div>
+    <div class="grid3">
+      <div class="feat reveal"><div class="ico">🖥️</div><h3>Business Websites</h3><p>Complete multi-page websites for your business — home, services, about, contact — built on WordPress or custom code, whichever fits you best.</p></div>
+      <div class="feat reveal"><div class="ico">🎯</div><h3>Landing Pages</h3><p>One sharp page built around a single offer, so visitors from your ads or social media turn into calls and messages instead of bouncing away.</p></div>
+      <div class="feat reveal"><div class="ico">🛍️</div><h3>Online Stores</h3><p>Shopify and WooCommerce stores where customers can browse, order, and pay — set up so you can add products yourself afterwards.</p></div>
+      <div class="feat reveal"><div class="ico">✨</div><h3>Website Redesign</h3><p>Your current website, rebuilt into a modern, fast, mobile-friendly one — keeping your content, pages, and Google rankings intact.</p></div>
+      <div class="feat reveal"><div class="ico">📱</div><h3>Mobile-First Design</h3><p>Most of your customers visit on a phone. Every website is designed phone-first, then checked on tablet and desktop.</p></div>
+      <div class="feat reveal"><div class="ico">🔍</div><h3>SEO Basics Included</h3><p>Every site ships with the SEO basics — proper titles, fast loading, and clean structure — so Google can actually find you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS — stacked sticky cards -->
+<section id="process" style="padding-top:40px">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2>From first message to <span class="violet-txt">live website.</span></h2>
+      <p class="lead">Four simple steps. You always know what happens next — and you see your website before you pay anything.</p>
+    </div>
+    <div class="stack" style="margin-top:48px">
+      <div class="step-card">
+        <div class="step-num">Step 01</div>
+        <h3>Free homepage preview</h3>
+        <p>Tell me about your business on WhatsApp or email. I design a homepage preview for you — free, no obligation. You see exactly what your website could look like before deciding anything.</p>
+        <span class="tag">Free · No obligation</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 02</div>
+        <h3>Design</h3>
+        <p>We agree on the look, the pages, and the words. I design every page in your style — your colours, your photos, your business — and you approve it before anything is built.</p>
+        <span class="tag">You approve first</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 03</div>
+        <h3>Build</h3>
+        <p>I build the website — fast loading, mobile-friendly, with your contact and WhatsApp buttons, forms, and SEO basics included. You get a preview link to check on your own phone.</p>
+        <span class="tag">Fast · Mobile-friendly · SEO basics</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 04</div>
+        <h3>Launch + support</h3>
+        <p>Your website goes live in your own accounts — domain and hosting stay in your name. I show you how to update it, and I am one message away if anything needs changing.</p>
+        <span class="tag">You own everything</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Every Website Includes</span>
+      <h2>Everything your business <span class="violet-txt">needs to be found.</span></h2>
+    </div>
+    <div class="grid3">
+      <div class="feat reveal"><div class="ico">📱</div><h3>Works on every screen</h3><p>Phone, tablet, laptop — your website looks right everywhere, because most customers will meet you on a phone first.</p></div>
+      <div class="feat reveal"><div class="ico">⚡</div><h3>Fast loading</h3><p>Slow websites lose customers before they even see your offer. Speed is checked on every page before launch.</p></div>
+      <div class="feat reveal"><div class="ico">🔍</div><h3>SEO basics</h3><p>Proper page titles, descriptions, and clean structure so Google can show your business when people search.</p></div>
+      <div class="feat reveal"><div class="ico">💬</div><h3>WhatsApp + contact buttons</h3><p>One-tap WhatsApp and call buttons on every page, so a visitor becomes a conversation in seconds.</p></div>
+      <div class="feat reveal"><div class="ico">✏️</div><h3>Easy to update</h3><p>Change text, photos, and prices yourself afterwards — and I will show you how in a short walkthrough.</p></div>
+      <div class="feat reveal"><div class="ico">🛡️</div><h3>Yours, fully</h3><p>Domain, hosting, and files in your name. No lock-in, no monthly ransom to keep your own website.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK / PORTFOLIO CATEGORIES -->
+<section id="work" style="padding-top:40px">
+  <div class="glow" style="width:800px;height:500px;top:0;left:50%;transform:translateX(-50%)"></div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="center reveal">
+      <span class="eyebrow">Work</span>
+      <h2>Websites for <span class="violet-txt">every kind of business.</span></h2>
+      <p class="lead">Each business gets a homepage designed for its own field. New previews are added here as they are built — yours could be next.</p>
+    </div>
+    <div class="grid4">
+      <div class="cat reveal"><div><div class="ico">🩺</div><h3>Doctor &amp; Clinic</h3><p>Appointments, services, and trust — built for clinics and doctors.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><div class="ico">🏠</div><h3>Real Estate</h3><p>Property listings and enquiry forms for agents and dealers.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><div class="ico">👟</div><h3>Shoes &amp; Fashion</h3><p>Product pages that sell the look, not just the shoe.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><div class="ico">⌚</div><h3>Watches</h3><p>Premium product showcases for watch sellers and brands.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><div class="ico">🍽️</div><h3>Restaurant</h3><p>Menus, bookings, and location — everything a hungry visitor needs.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><div class="ico">💇</div><h3>Salon &amp; Beauty</h3><p>Services, prices, and booking for salons and beauty studios.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><div class="ico">🏘️</div><h3>Property Dealers</h3><p>Listings, site visits, and direct WhatsApp enquiries.</p></div><div class="soon">Preview coming soon</div></div>
+      <div class="cat reveal"><div><div class="ico">🏪</div><h3>Shops &amp; Stores</h3><p>Your shop, open online — products, hours, and directions.</p></div><div class="soon">Preview coming soon</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Got questions? <span class="violet-txt">Real answers.</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q">How much does a website cost?<span class="plus">+</span></button>
+        <div class="faq-a"><p>A landing page starts from $300 and a 5-page business website from $500. The exact price depends on your pages and features — you get a fixed quote before work starts, and you see a free homepage preview first.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">How long does it take?<span class="plus">+</span></button>
+        <div class="faq-a"><p>A landing page is usually ready in a few days; a full business website in about one to two weeks, depending on how quickly you share your content and feedback.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">What do you need from me to start?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Just a short chat about your business — what you sell, who your customers are, and anything you like or dislike. Your logo and photos help, but if you do not have them yet, we start without them.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Will my website work on mobile?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. Every website is designed phone-first and checked on mobile, tablet, and desktop before launch — because most of your customers will visit on a phone.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Can you redesign my current website?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. Your current website is rebuilt into a modern, fast, mobile-friendly one — keeping your content, pages, and Google rankings intact.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">What is the free preview?<span class="plus">+</span></button>
+        <div class="faq-a"><p>A homepage designed for your business, free of charge. You look at it, and only then decide whether you want the full website. No payment, no obligation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="contact" style="padding-top:40px">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div class="glow"></div>
+      <span class="eyebrow">Free 30-Minute Meeting</span>
+      <h2>Your customers are searching.<br><span class="violet-txt">Be the one they find.</span></h2>
+      <p class="lead" style="margin:0 auto">Message me on WhatsApp or email — tell me about your business, and I will send you a free homepage preview. No price pressure, no obligation.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="https://wa.me/923271126092?text=Hi%20Shahzaib%2C%20I%20want%20a%20free%2030-minute%20meeting%20about%20my%20website.">Book a Free 30-Minute Meeting &rarr;</a>
+        <a class="btn ghost" href="mailto:shahzaib.orgo@gmail.com?subject=Free%20homepage%20preview%20for%20my%20business">Email Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="fcol">
+      <b>THE GROWTH</b>
+      <span>Websites that turn visitors into customers.</span>
+      <span>Shahzaib Ahmad — Founder</span>
+    </div>
+    <div class="fcol">
+      <b>Contact</b>
+      <a href="https://wa.me/923271126092">WhatsApp: +92 327 1126092</a>
+      <a href="mailto:shahzaib.orgo@gmail.com">shahzaib.orgo@gmail.com</a>
+      <a href="https://www.linkedin.com/in/shahzaibahamd/">LinkedIn — Shahzaib Ahmad</a>
+    </div>
+    <div class="fcol">
+      <b>Services</b>
+      <span>Website Design &amp; Development</span>
+      <span>WordPress · Shopify · Wix · Custom Code</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll progress line
+  var progress = document.getElementById('progress');
+  function onScrollProgress(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    progress.style.width = p + '%';
+  }
+  window.addEventListener('scroll', onScrollProgress, {passive:true});
+  onScrollProgress();
+
+  // hero H1 word-by-word blur-in
+  (function(){
+    var h1 = document.getElementById('hero-h1');
+    var words = h1.textContent.trim().split(/\s+/);
+    h1.innerHTML = words.map(function(w, i){
+      var cls = (w === 'customers.') ? 'w violet-txt' : 'w';
+      return '<span class="' + cls + '" style="animation-delay:' + (i * 0.09) + 's">' + w + '</span>';
+    }).join(' ');
+  })();
+
+  // live PKT clock
+  function tickClock(){
+    try {
+      var t = new Intl.DateTimeFormat('en-GB', {
+        timeZone:'Asia/Karachi', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
+      }).format(new Date());
+      document.getElementById('pkt-clock').textContent = t + ' PKT';
+    } catch(e) {
+      var d = new Date();
+      document.getElementById('pkt-clock').textContent =
+        String(d.getHours()).padStart(2,'0') + ':' +
+        String(d.getMinutes()).padStart(2,'0') + ' PKT';
+    }
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  // marquee: duplicate the track content for a seamless loop
+  (function(){
+    var track = document.getElementById('marquee-track');
+    track.innerHTML += track.innerHTML;
+  })();
+
+  // reveal on scroll
+  var revealObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add('visible'); revealObs.unobserve(en.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ revealObs.observe(el); });
+
+  // count-up stats
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    var start = null, dur = 2000;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var countObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { animateCount(en.target); countObs.unobserve(en.target); }
+    });
+  }, {threshold:0.5});
+  document.querySelectorAll('.count').forEach(function(el){ countObs.observe(el); });
+
+  // FAQ accordion (multiple can stay open)
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.contains('open');
+      if (open) {
+        a.style.maxHeight = '0px';
+        item.classList.remove('open');
+      } else {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+</body>
+</html>
