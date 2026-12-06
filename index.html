@@ -255,6 +255,11 @@
   /* category card photo */
   .cat-img { width:100%; height:150px; object-fit:cover; border-radius:14px; margin-bottom:16px; }
 
+  /* scroll-moving photos (parallax): picture slides up inside its frame as you scroll */
+  .px { overflow:hidden; border-radius:14px; margin-bottom:16px; }
+  .px-img { width:100%; height:170px; object-fit:cover; display:block; transform:scale(1.15); will-change:transform; }
+  .step-card .px-img { height:200px; }
+
   /* mobile fit — full width on every screen, no side gaps */
   @media (max-width:640px){
     section { padding:64px 0; }
@@ -336,12 +341,12 @@
       <p class="lead">Websites — nothing else. Every hour goes into designing and building websites that load fast, look professional on every screen, and bring you customers.</p>
     </div>
     <div class="grid3">
-      <div class="feat reveal"><div class="ico">🖥️</div><h3>Business Websites</h3><p>Complete multi-page websites for your business — home, services, about, contact — built on WordPress or custom code, whichever fits you best.</p></div>
-      <div class="feat reveal"><div class="ico">🎯</div><h3>Landing Pages</h3><p>One sharp page built around a single offer, so visitors from your ads or social media turn into calls and messages instead of bouncing away.</p></div>
-      <div class="feat reveal"><div class="ico">🛍️</div><h3>Online Stores</h3><p>Shopify and WooCommerce stores where customers can browse, order, and pay — set up so you can add products yourself afterwards.</p></div>
-      <div class="feat reveal"><div class="ico">✨</div><h3>Website Redesign</h3><p>Your current website, rebuilt into a modern, fast, mobile-friendly one — keeping your content, pages, and Google rankings intact.</p></div>
-      <div class="feat reveal"><div class="ico">📱</div><h3>Mobile-First Design</h3><p>Most of your customers visit on a phone. Every website is designed phone-first, then checked on tablet and desktop.</p></div>
-      <div class="feat reveal"><div class="ico">🔍</div><h3>SEO Basics Included</h3><p>Every site ships with the SEO basics — proper titles, fast loading, and clean structure — so Google can actually find you.</p></div>
+      <div class="feat reveal"><div class="px"><img class="px-img" src="img/svc-business.jpg" alt="Business website on a laptop"></div><h3>Business Websites</h3><p>Complete multi-page websites for your business — home, services, about, contact — built on WordPress or custom code, whichever fits you best.</p></div>
+      <div class="feat reveal"><div class="px"><img class="px-img" src="img/svc-landing.jpg" alt="Landing page on a laptop"></div><h3>Landing Pages</h3><p>One sharp page built around a single offer, so visitors from your ads or social media turn into calls and messages instead of bouncing away.</p></div>
+      <div class="feat reveal"><div class="px"><img class="px-img" src="img/svc-store.jpg" alt="Online store"></div><h3>Online Stores</h3><p>Shopify and WooCommerce stores where customers can browse, order, and pay — set up so you can add products yourself afterwards.</p></div>
+      <div class="feat reveal"><div class="px"><img class="px-img" src="img/svc-redesign.jpg" alt="Website redesign"></div><h3>Website Redesign</h3><p>Your current website, rebuilt into a modern, fast, mobile-friendly one — keeping your content, pages, and Google rankings intact.</p></div>
+      <div class="feat reveal"><div class="px"><img class="px-img" src="img/svc-mobile.jpg" alt="Website on a mobile phone"></div><h3>Mobile-First Design</h3><p>Most of your customers visit on a phone. Every website is designed phone-first, then checked on tablet and desktop.</p></div>
+      <div class="feat reveal"><div class="px"><img class="px-img" src="img/svc-seo.jpg" alt="SEO analytics dashboard"></div><h3>SEO Basics Included</h3><p>Every site ships with the SEO basics — proper titles, fast loading, and clean structure — so Google can actually find you.</p></div>
     </div>
   </div>
 </section>
@@ -356,24 +361,28 @@
     </div>
     <div class="stack" style="margin-top:48px">
       <div class="step-card">
+        <div class="px"><img class="px-img" src="img/step-1.jpg" alt="Free homepage preview call"></div>
         <div class="step-num">Step 01</div>
         <h3>Free homepage preview</h3>
         <p>Tell me about your business on WhatsApp or email. I design a homepage preview for you — free, no obligation. You see exactly what your website could look like before deciding anything.</p>
         <span class="tag">Free · No obligation</span>
       </div>
       <div class="step-card">
+        <div class="px"><img class="px-img" src="img/step-2.jpg" alt="Website design wireframe"></div>
         <div class="step-num">Step 02</div>
         <h3>Design</h3>
         <p>We agree on the look, the pages, and the words. I design every page in your style — your colours, your photos, your business — and you approve it before anything is built.</p>
         <span class="tag">You approve first</span>
       </div>
       <div class="step-card">
+        <div class="px"><img class="px-img" src="img/step-3.jpg" alt="Building the website"></div>
         <div class="step-num">Step 03</div>
         <h3>Build</h3>
         <p>I build the website — fast loading, mobile-friendly, with your contact and WhatsApp buttons, forms, and SEO basics included. You get a preview link to check on your own phone.</p>
         <span class="tag">Fast · Mobile-friendly · SEO basics</span>
       </div>
       <div class="step-card">
+        <div class="px"><img class="px-img" src="img/step-4.jpg" alt="Website launch"></div>
         <div class="step-num">Step 04</div>
         <h3>Launch + support</h3>
         <p>Your website goes live in your own accounts — domain and hosting stay in your name. I show you how to update it, and I am one message away if anything needs changing.</p>
@@ -568,6 +577,29 @@
     });
   }, {threshold:0.5});
   document.querySelectorAll('.count').forEach(function(el){ countObs.observe(el); });
+
+  // scroll-moving photos: the picture slides up inside its frame as you scroll
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('.px-img'));
+    if (!imgs.length) return;
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var vh = window.innerHeight || 800;
+      imgs.forEach(function(img){
+        var r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var progress = (r.top + r.height / 2 - vh / 2) / vh;
+        var y = Math.max(-1, Math.min(1, progress)) * 12;
+        img.style.transform = 'scale(1.15) translateY(' + y.toFixed(1) + 'px)';
+      });
+    }
+    function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll, {passive:true});
+    update();
+  })();
 
   // FAQ accordion (multiple can stay open)
   document.querySelectorAll('.faq-item').forEach(function(item){
